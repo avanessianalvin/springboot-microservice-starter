@@ -1,0 +1,25 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: file:../configs
+
+
+#spring:
+#  cloud:
+#    config:
+#      server:
+#        git:
+#          uri: https://github.com/yourusername/your-config-repo
+#          default-label: main  # branch name, usually 'main' or 'master'
+#          search-paths: ""     # optional, subfolder inside repo if configs are nested
+#          username: your_github_username  # optional for private repo
+#          password: your_personal_access_token  # optional for private repo

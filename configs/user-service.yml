@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: user-service
+
+server:
+  port: 8081
+
+database:
+  url: jdbc:postgresql://localhost:5432/userdb
+  username: postgres
+  password: password
+
+common:
+  name: This is name
