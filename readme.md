@@ -1,0 +1,1 @@
+1 - config server to get configs in other servers.

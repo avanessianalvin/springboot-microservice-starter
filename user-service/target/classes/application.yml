@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: user-service
+  config:
+    import: "configserver:http://localhost:8888"
+
+
+
+#  cloud:
+#    config:
+#      uri: http://localhost:8888
+#      profile: default
+

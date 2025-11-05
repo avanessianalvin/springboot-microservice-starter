@@ -1,14 +1,38 @@
 spring:
   application:
     name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smart-shop?currentSchema=users
+    username: smart_shop_user
+    password: password
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  properties:
+    hibernate:
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+      format_sql: true
+
 
 server:
   port: 8081
-
-database:
-  url: jdbc:postgresql://localhost:5432/userdb
-  username: postgres
-  password: password
+  servlet:
+    context-path: /user-service
 
 common:
   name: This is name
+
+info:
+  app:
+    name: user-service
+    version: 1.0.0
+    description: User management microservice
+
+# expose all available actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

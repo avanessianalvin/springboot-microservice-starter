@@ -1,0 +1,11 @@
+org\vozni\userservice\controller\UserController.class
+org\vozni\userservice\controller\PropertiesController.class
+org\vozni\userservice\security\SecurityUtils.class
+org\vozni\userservice\model\entity\User.class
+org\vozni\userservice\model\repository\UserDA.class
+org\vozni\userservice\model\service\UserService.class
+org\vozni\userservice\controller\AuthController.class
+org\vozni\userservice\CommonProperties.class
+org\vozni\userservice\UserServiceApplication.class
+org\vozni\userservice\config\SecurityConfig.class
+org\vozni\userservice\model\service\CustomUserDetailsService.class

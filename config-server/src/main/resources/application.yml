@@ -13,6 +13,8 @@ spring:
           search-locations: file:../configs
 
 
+
+
 #spring:
 #  cloud:
 #    config:
