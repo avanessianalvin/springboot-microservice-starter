@@ -47,7 +47,7 @@ The URL format to request configuration for any service is:
     http://<server-host>:<server-port>/<application-name>/<profile>[/<label>]
 
 Parameters:
-- application-name: the name of the client service (e.g., user-service)
+- application-name: the name of the client service (e.g., userProfile-service)
 - profile: the Spring profile (e.g., default, dev, prod)
 - label: optional, branch name in Git (default is main or repository default)
 
@@ -56,11 +56,11 @@ Examples:
 Global configuration (all services, default profile):
 curl http://localhost:8888/application/default
 
-Service-specific configuration (user-service, default profile):
-curl http://localhost:8888/user-service/default
+Service-specific configuration (userProfile-service, default profile):
+curl http://localhost:8888/userProfile-service/default
 
 Specific Git branch (develop) for a service:
-curl http://localhost:8888/user-service/default/develop
+curl http://localhost:8888/userProfile-service/default/develop
 
 The response is in JSON format containing property sources and key-value pairs.
 

@@ -19,7 +19,9 @@ spring:
 server:
   port: 8081
   servlet:
-    context-path: /user-service
+    context-path: /
+
+
 
 common:
   name: This is name
@@ -36,3 +38,14 @@ management:
     web:
       exposure:
         include: "*"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 10   # how often user-service sends heartbeat
+    lease-expiration-duration-in-seconds: 30 # how long Eureka waits before marking as down

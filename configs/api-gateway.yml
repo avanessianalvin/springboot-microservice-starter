@@ -1,0 +1,29 @@
+server:
+  port: 8080
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+    registry-fetch-interval-seconds: 5   # Default 30s → lower means faster updates
+    initial-instance-info-replication-interval-seconds: 5
+    instance-info-replication-interval-seconds: 5
+  instance:
+    lease-renewal-interval-in-seconds: 5   # Default 30s → send heartbeats more often
+    lease-expiration-duration-in-seconds: 10 # Default 90s → detect dead service faster

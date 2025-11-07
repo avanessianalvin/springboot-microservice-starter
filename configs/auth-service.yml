@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smart-shop?currentSchema=users
+    username: smart_shop_user
+    password: password
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  properties:
+    hibernate:
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+      format_sql: true
+
+server:
+  port: 8082
+  servlet:
+    context-path: /
+
+jwt:
+  expiration-ms: 3600000
+
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5   # Default 30s → lower means faster updates
+    initial-instance-info-replication-interval-seconds: 5
+    instance-info-replication-interval-seconds: 5
+  instance:
+    lease-renewal-interval-in-seconds: 5   # Default 30s → send heartbeats more often
+    lease-expiration-duration-in-seconds: 10 # Default 90s → detect dead service faster
+
+
+# expose all available actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+custom:
+  service-name:${spring.application.name}

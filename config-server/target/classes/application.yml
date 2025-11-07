@@ -12,12 +12,7 @@ spring:
         native:
           search-locations: file:../configs
 
-# expose all available actuator endpoints
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info
+
 
 
 #spring:

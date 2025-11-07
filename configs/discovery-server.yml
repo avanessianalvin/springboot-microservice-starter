@@ -1,0 +1,8 @@
+server:
+  port: 8761
+
+eureka:
+  server:
+    enable-self-preservation: true      # keep it true to avoid instance drops
+    renewal-percent-threshold: 0.5      # allow lower threshold before panic
+    eviction-interval-timer-in-ms: 5000  # Default 60s → check for dead clients every 5

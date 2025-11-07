@@ -1,0 +1,2 @@
+com\vozni\apigateway\filter\JwtAuthenticationFilter.class
+com\vozni\apigateway\ApiGatewayApplication.class
