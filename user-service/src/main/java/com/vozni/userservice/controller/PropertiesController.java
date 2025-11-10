@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.cloud.endpoint.RefreshEndpoint;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.PropertySource;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,6 +18,7 @@ import java.util.Map;
 @RequestMapping("/properties")
 @RestController
 @AllArgsConstructor
+@PreAuthorize("hasRole('ADMIN')")
 public class PropertiesController {
 
     private CommonProperties commonProperties;

@@ -30,4 +30,12 @@ public class UserProfileService {
     public UserProfile getUserProfile(UUID userId) {
         return userProfileDA.findByUserId(userId).orElseThrow(()-> new ResourceNotFoundException("Profile not found"));
     }
+
+    public UserProfile findByUuid(String uuid) {
+        return userProfileDA.findByUserId(UUID.fromString(uuid)).orElseThrow(()->new ResourceNotFoundException("Profile not found"));
+    }
+
+    public void remove(UserProfile userProfile) {
+        userProfileDA.delete(userProfile);
+    }
 }

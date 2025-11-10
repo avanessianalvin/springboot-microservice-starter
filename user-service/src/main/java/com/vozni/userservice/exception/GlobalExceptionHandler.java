@@ -1,94 +1,80 @@
 package com.vozni.userservice.exception;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.AllArgsConstructor;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-//import org.springframework.security.access.AccessDeniedException;
-//import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import com.vozni.userservice.exception.ErrorResponseFactory.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @RestControllerAdvice
 @AllArgsConstructor
 public class GlobalExceptionHandler {
 
-    private final ErrorResponseFactory errorResponseFactory;
-
-/*
-    // =================== AUTH / SECURITY ===================
-    @ExceptionHandler(AuthenticationException.class)
-    public ResponseEntity<ErrorResponse> handleAuthenticationException(AuthenticationException e, HttpServletRequest request) {
-        return ResponseEntity
-                .status(HttpStatus.UNAUTHORIZED)
-                .body(errorResponseFactory.create(HttpStatus.UNAUTHORIZED.value(),
-                        "Authentication failed: " + e.getMessage(), null, request));
+    // =================== PATH NOT FOUND ===================
+    @ExceptionHandler(NoResourceFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleNoHandlerFound(NoResourceFoundException e) {
+        return "Path not found";
     }
 
-    @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<ErrorResponse> handleAccessDeniedException(AccessDeniedException e, HttpServletRequest request) {
-        return ResponseEntity
-                .status(HttpStatus.FORBIDDEN)
-                .body(errorResponseFactory.create(HttpStatus.FORBIDDEN.value(),
-                        "Access denied: " + e.getMessage(), null, request));
+
+    // =================== ACCESS DENIED ===================
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public String handleAccessDenied(AuthorizationDeniedException e) {
+        return "Access Denied";
     }
-*/
 
     // =================== RESOURCE NOT FOUND ===================
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleNotFound(ResourceNotFoundException e, HttpServletRequest request) {
-        return ResponseEntity
-                .status(HttpStatus.NOT_FOUND)
-                .body(errorResponseFactory.create(HttpStatus.NOT_FOUND.value(), e.getMessage(), null, request));
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleNotFound(ResourceNotFoundException e) {
+        return e.getMessage();
     }
 
     // =================== VALIDATION / BAD REQUEST ===================
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleInvalidRequest(MethodArgumentNotValidException e, HttpServletRequest request) {
-        return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
-                .body(errorResponseFactory.create(HttpStatus.BAD_REQUEST.value(), e.getMessage(), e.getFieldError().getField(), request));
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleInvalidRequest(MethodArgumentNotValidException e) {
+        if (e.getFieldError() != null) {
+            return e.getFieldError().getField() + ": " + e.getFieldError().getDefaultMessage();
+        }
+        return e.getMessage();
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<ErrorResponse> handleConstraintViolation(ConstraintViolationException e, HttpServletRequest request) {
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleConstraintViolation(ConstraintViolationException e) {
         StringBuilder message = new StringBuilder();
         e.getConstraintViolations().forEach(cv ->
                 message.append(cv.getPropertyPath()).append(": ").append(cv.getMessage()).append("; ")
         );
-        return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
-                .body(errorResponseFactory.create(HttpStatus.BAD_REQUEST.value(), message.toString(), null, request));
+        return message.toString();
     }
 
-
-
+    // =================== DATA ACCESS ===================
     @ExceptionHandler(DataAccessException.class)
-    public ResponseEntity<ErrorResponse> handleDataAccess(DataAccessException e, HttpServletRequest request) {
-        String message = "Database error";
-
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleDataAccess(DataAccessException e) {
         if (e instanceof DataIntegrityViolationException &&
                 e.getCause() != null && e.getCause().getMessage() != null &&
                 e.getCause().getMessage().toLowerCase().contains("duplicate key")) {
-            message = "Duplicate key error";
+            return "Duplicate key error";
         }
-
-        ErrorResponse errorResponse = errorResponseFactory.create(HttpStatus.CONFLICT.value(), message, null, request);
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponse);
+        return "Database error";
     }
 
     // =================== CATCH-ALL ===================
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleAll(Exception e, HttpServletRequest request) {
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String handleAll(Exception e) {
         e.printStackTrace();
-        return ResponseEntity
-                .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(errorResponseFactory.create(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Internal error", null, request));
+        return "Internal error!";
     }
 }

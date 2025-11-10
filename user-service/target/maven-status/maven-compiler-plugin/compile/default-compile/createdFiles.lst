@@ -1,0 +1,16 @@
+com\vozni\userservice\controller\UserProfileController.class
+com\vozni\userservice\model\entity\UserProfile.class
+com\vozni\userservice\security\CustomUserDetails.class
+com\vozni\userservice\model\service\UserProfileService.class
+com\vozni\userservice\security\SecurityConfig.class
+com\vozni\userservice\model\repository\UserProfileDA.class
+com\vozni\userservice\controller\UserProfileAdminController.class
+com\vozni\userservice\exception\ResourceNotFoundException.class
+com\vozni\userservice\CommonProperties.class
+com\vozni\userservice\controller\BaseController.class
+com\vozni\userservice\filter\UserContextWebFilter.class
+com\vozni\userservice\controller\PropertiesController.class
+com\vozni\userservice\security\UserContext.class
+com\vozni\userservice\exception\GlobalExceptionHandler.class
+com\vozni\userservice\security\UserInfo.class
+com\vozni\userservice\UserServiceApplication.class

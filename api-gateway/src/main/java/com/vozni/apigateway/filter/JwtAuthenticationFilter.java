@@ -55,6 +55,7 @@ public class JwtAuthenticationFilter implements GlobalFilter {
                     .header("X-Roles", String.join(",", (List<String>) claims.get("roles")))
                     .build();
 
+
             return chain.filter(exchange.mutate().request(modifiedRequest).build());
 
         } catch (JwtException e) {

@@ -1,0 +1,11 @@
+com\vozni\common\security\SecurityAspect$RequestContext.class
+com\vozni\common\security\SimpleSecurityConfig.class
+com\vozni\common\security\SecurityAspect.class
+com\vozni\common\security\UserContext.class
+com\vozni\common\security\UserContextWebFilter.class
+com\vozni\common\security\RequireOwnership.class
+com\vozni\common\security\SimpleSecurityContext.class
+com\vozni\common\security\RequireRole.class
+com\vozni\common\security\exception\ForbiddenException.class
+com\vozni\common\security\exception\UnauthorizedException.class
+com\vozni\common\security\UserInfo.class
