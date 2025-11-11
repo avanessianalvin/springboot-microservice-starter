@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 
 /**
- * To handle exceptions like service is not available.
+ * To handle exceptions like 'service is not available'.
  */
 
 @Component

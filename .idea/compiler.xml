@@ -12,9 +12,11 @@
         <module name="auth-service" />
         <module name="user-service" />
         <module name="discovery-server" />
-        <module name="common-lib" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="common-lib" target="17" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">

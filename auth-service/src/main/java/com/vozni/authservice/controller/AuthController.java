@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +28,7 @@ public class AuthController {
     private final UserService userService;
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody AuthRequest request) {
+    public AuthResponse login(@RequestBody AuthRequest request) {
         Authentication auth = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.username(), request.password())
         );
@@ -36,11 +37,11 @@ public class AuthController {
 
         JwtUtil.Token token = jwtUtil.generateToken(auth, duration);
 
-        return ResponseEntity.ok(new AuthResponse(token.token(), token.expiresAt()));
+        return new AuthResponse(token.token(), token.expiresAt());
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<?> signup(@RequestBody SignUpRequest signUpRequest){
+    public UserEntity signup(@RequestBody SignUpRequest signUpRequest){
         String encodedPassword = passwordEncoder.encode(signUpRequest.password);
         UserEntity user = new UserEntity()
                 .setUsername(signUpRequest.username)
@@ -48,12 +49,12 @@ public class AuthController {
                 .setRoles(signUpRequest.roles)
                 .setEnabled(true);
         userService.save(user);
-        return ResponseEntity.ok(user);
+        return user;
     }
 
     @GetMapping("/hello")
-    public ResponseEntity<?> sayHello(){
-        return ResponseEntity.ok("HELLO");
+    public String sayHello(){
+        return "HELLO";
     }
 
     public record AuthRequest(String username, String password) {}
