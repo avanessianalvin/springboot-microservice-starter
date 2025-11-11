@@ -14,6 +14,7 @@ import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
+import java.util.UUID;
 
 @Component
 public class JwtAuthenticationFilter implements GlobalFilter {
@@ -45,16 +46,29 @@ public class JwtAuthenticationFilter implements GlobalFilter {
 
             // Add user info to headers for downstream services
             ServerHttpRequest modifiedRequest = exchange.getRequest().mutate()
-                    .headers(httpHeaders -> {                   // remove any existing headers
+                    .headers(httpHeaders -> {
+                        // remove any existing sensitive headers
                         httpHeaders.remove("X-User-Id");
                         httpHeaders.remove("X-Username");
                         httpHeaders.remove("X-Roles");
-                    })
-                    .header("X-User-Id", claims.getSubject())
-                    .header("X-Username", claims.get("username").toString())
-                    .header("X-Roles", String.join(",", (List<String>) claims.get("roles")))
-                    .build();
+                        httpHeaders.remove(HttpHeaders.AUTHORIZATION);
+                        httpHeaders.remove(HttpHeaders.COOKIE);
+                        httpHeaders.remove(HttpHeaders.SET_COOKIE);
 
+                        // trace and timing
+                        String traceId = exchange.getRequest().getHeaders().getFirst("X-Trace-Id");
+                        if (traceId == null || traceId.isBlank()) {
+                            traceId = UUID.randomUUID().toString();
+                        }
+                        httpHeaders.add("X-Trace-Id", traceId);
+                        httpHeaders.add("X-Request-Start", String.valueOf(System.currentTimeMillis()));
+
+                        // add sanitized user info from JWT claims
+                        httpHeaders.add("X-User-Id", sanitizeHeader(claims.getSubject(), 64));
+                        httpHeaders.add("X-Username", sanitizeHeader(claims.get("username").toString(), 128));
+                        httpHeaders.add("X-Roles", sanitizeHeader(String.join(",", (List<String>) claims.get("roles")), 512));
+                    })
+                    .build();
 
             return chain.filter(exchange.mutate().request(modifiedRequest).build());
 
@@ -62,6 +76,13 @@ public class JwtAuthenticationFilter implements GlobalFilter {
             exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
             return exchange.getResponse().setComplete();
         }
+    }
+
+    private String sanitizeHeader(String value, int maxLen) {
+        if (value == null) return "";
+        String cleaned = value.replaceAll("[\\r\\n]", "");
+        if (cleaned.length() > maxLen) return cleaned.substring(0, maxLen);
+        return cleaned;
     }
 }
 

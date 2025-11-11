@@ -2,8 +2,8 @@ spring:
   application:
     name: user-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/smart-shop?currentSchema=users
-    username: smart_shop_user
+    url: jdbc:postgresql://localhost:5432/springboot-microservice-starter?currentSchema=users
+    username: springboot_microservice_starter_user
     password: password
 
   jpa:

@@ -1,2 +1,5 @@
+com\vozni\apigateway\filter\ResponseWrapperFilter$1.class
+com\vozni\apigateway\filter\ResponseWrapperFilter.class
 com\vozni\apigateway\filter\JwtAuthenticationFilter.class
 com\vozni\apigateway\ApiGatewayApplication.class
+com\vozni\apigateway\filter\GatewayExceptionHandler.class

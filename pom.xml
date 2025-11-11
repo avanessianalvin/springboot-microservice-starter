@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.vozni</groupId>
-    <artifactId>SmartShop</artifactId>
+    <artifactId>Springboot-Microservice-Starter</artifactId>
     <packaging>pom</packaging>
     <version>1.0-SNAPSHOT</version>
     <modules>
@@ -14,7 +14,6 @@
         <module>discovery-server</module>
         <module>api-gateway</module>
         <module>auth-service</module>
-        <module>common-lib</module>
     </modules>
 
     <parent>
