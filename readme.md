@@ -133,7 +133,7 @@ mvn clean install
 * Validation
 * Versioning
 * Admin service
-* Log service
+* Log service (@EnableAsync, @Async)
 * Monitoring and load balancing
 * Docker support
 * Kafka/RabbitMQ for scalable logging and events
@@ -141,6 +141,12 @@ mvn clean install
 * Centralized metrics with Prometheus + Grafana
 * Circuit breakers (Resilience4J)
 * Multiple database profiles (dev/test/prod)
+* ELK for centralized logging and traceability
+* Apache Kafka for event-driven data synchronization
+* HTTPS/TLS and mTLS for secure communications
+* Session hijacking & XSS protections for user security
+* Keycloak for identity management and role-based access control (RBAC)
+  (This combination enhances observability, security, and scalability across the system)
 ---
 
 ## 🔹 Contributing
